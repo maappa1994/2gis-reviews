@@ -6,3 +6,8 @@ test_*.py
 hdr.txt
 remote*.json
 tmp*
+amvera_app/
+amvera_mcp.py
+amvera_probe.py
+amvera_schemas.py
+build_upload_args.py
