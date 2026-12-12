@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+widget-desktop.png
+widget-tablet.png
+widget-mobile.png
+test_widget.py
+tmp*

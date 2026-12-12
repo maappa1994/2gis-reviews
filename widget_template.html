@@ -1,0 +1,1118 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================
+     2ГИС • Виджет отзывов для Tilda (блок T123)
+     Самодостаточный HTML + CSS + Vanilla JS, без внешних библиотек.
+     Источник данных: reviews.json (обновляется автоматически).
+     Компания: инЯкутия, Якутск
+     ============================================================ -->
+<div class="tw-reviews" id="tw-reviews" aria-labelledby="tw-title">
+  <style>
+    /* ---------- Изолированные стили виджета ---------- */
+    .tw-reviews,
+    .tw-reviews *,
+    .tw-reviews *::before,
+    .tw-reviews *::after {
+      box-sizing: border-box;
+    }
+
+    .tw-reviews {
+      --tw-green: #19b539;
+      --tw-green-2: #22b53b;
+      --tw-green-dark: #128f2c;
+      --tw-green-soft: #effaf2;
+      --tw-ink: #17181a;
+      --tw-ink-2: #35363a;
+      --tw-muted: #8e8e93;
+      --tw-border: #ebebeb;
+      --tw-gold: #ffb800;
+      --tw-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --tw-card-shadow-hover: 0 8px 26px rgba(0, 0, 0, 0.10);
+      --tw-radius: 16px;
+
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 34px 0 26px;
+      color: var(--tw-ink);
+      background:
+        radial-gradient(760px 230px at 8% 0%, #f0fbf3 0%, rgba(255, 255, 255, 0) 72%),
+        #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .tw-reviews__shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Шапка ---------- */
+    .tw-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "brand rating"
+        "controls controls";
+      gap: 18px 24px;
+      align-items: center;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--tw-border);
+    }
+
+    .tw-brand {
+      grid-area: brand;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tw-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(145deg, var(--tw-green-2) 0%, var(--tw-green) 55%, #139f31 100%);
+      box-shadow: 0 6px 16px rgba(25, 181, 57, 0.24);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.45px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .tw-brand-copy {
+      min-width: 0;
+    }
+
+    .tw-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+      color: var(--tw-green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .tw-eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tw-green);
+      box-shadow: 0 0 0 3px rgba(25, 181, 57, 0.12);
+    }
+
+    .tw-org {
+      display: block;
+      overflow: hidden;
+      margin: 0;
+      color: var(--tw-ink);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      line-height: 1.15;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tw-rating {
+      grid-area: rating;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tw-score {
+      color: var(--tw-ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -2.4px;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tw-rating-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .tw-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--tw-gold);
+      line-height: 0;
+    }
+
+    .tw-stars svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .tw-rating-meta .tw-stars svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .tw-count {
+      color: var(--tw-muted);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .tw-controls {
+      grid-area: controls;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .tw-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .tw-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--tw-border);
+      border-radius: 50%;
+      color: var(--tw-ink);
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tw-nav-btn:hover:not(:disabled) {
+      border-color: rgba(25, 181, 57, 0.45);
+      color: var(--tw-green-dark);
+      background: #f8fdf9;
+      transform: translateY(-1px);
+    }
+
+    .tw-nav-btn:focus-visible {
+      outline: 3px solid rgba(25, 181, 57, 0.25);
+      outline-offset: 2px;
+    }
+
+    .tw-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .tw-nav-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .tw-all-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      margin: 0;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff !important;
+      background: var(--tw-green);
+      box-shadow: 0 4px 12px rgba(25, 181, 57, 0.22);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none !important;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tw-all-btn:hover {
+      color: #fff !important;
+      background: var(--tw-green-dark);
+      box-shadow: 0 6px 18px rgba(25, 181, 57, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .tw-all-btn:focus-visible {
+      outline: 3px solid rgba(25, 181, 57, 0.28);
+      outline-offset: 2px;
+    }
+
+    .tw-all-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    /* ---------- Горизонтальный скроллер ---------- */
+    .tw-track {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      margin: 24px -2px 0;
+      padding: 4px 2px 18px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scroll-padding-left: 2px;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tw-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tw-track:focus-visible {
+      outline: 3px solid rgba(25, 181, 57, 0.22);
+      outline-offset: 4px;
+      border-radius: 18px;
+    }
+
+    .tw-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 calc((100% - 40px) / 3);
+      min-width: 0;
+      padding: 21px 21px 20px;
+      border: 1px solid var(--tw-border);
+      border-radius: var(--tw-radius);
+      background: #fff;
+      box-shadow: var(--tw-card-shadow);
+      scroll-snap-align: start;
+      transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tw-card:hover {
+      border-color: #e2e2e2;
+      box-shadow: var(--tw-card-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .tw-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .tw-avatar {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      overflow: hidden;
+      border-radius: 50%;
+      color: #166534;
+      background: #e7f6eb;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .tw-avatar img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .tw-avatar--0 { color: #166534; background: #e5f7ea; }
+    .tw-avatar--1 { color: #1d4ed8; background: #e8efff; }
+    .tw-avatar--2 { color: #9a3412; background: #fff0e6; }
+    .tw-avatar--3 { color: #6b21a8; background: #f4e9ff; }
+    .tw-avatar--4 { color: #9d174d; background: #ffe9f2; }
+    .tw-avatar--5 { color: #0f766e; background: #e2f7f4; }
+
+    .tw-person {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 1px;
+    }
+
+    .tw-author {
+      overflow: hidden;
+      margin: 0 0 2px;
+      color: var(--tw-ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tw-date {
+      margin: 0;
+      color: var(--tw-muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .tw-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 9px;
+      min-height: 16px;
+    }
+
+    .tw-meta-row .tw-stars svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .tw-text {      display: -webkit-box;
+      overflow: hidden;
+      margin: 15px 0 0;
+      color: var(--tw-ink-2);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.58;
+      overflow-wrap: anywhere;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+      white-space: pre-line;
+    }
+
+    .tw-more {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 5px;
+      margin: 8px 0 0;
+      padding: 0;
+      border: 0;
+      color: var(--tw-green-dark);
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tw-more:hover {
+      color: var(--tw-green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tw-more:focus-visible {
+      outline: 3px solid rgba(25, 181, 57, 0.25);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .tw-more svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.18s ease;
+    }
+
+    .tw-card.is-expanded .tw-text {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+    }
+
+    .tw-card.is-expanded .tw-more svg {
+      transform: rotate(180deg);
+    }
+
+    .tw-answer {
+      margin-top: auto;
+      padding: 14px 14px 13px 15px;
+      border-left: 3px solid var(--tw-green);
+      border-radius: 0 11px 11px 0;
+      background: var(--tw-green-soft);
+    }
+
+    .tw-text + .tw-answer,
+    .tw-more + .tw-answer {
+      margin-top: 16px;
+    }
+
+    .tw-answer-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 6px;
+      color: var(--tw-green-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .tw-answer-head svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .tw-answer-text {
+      display: -webkit-box;
+      overflow: hidden;
+      margin: 0;
+      color: #33523b;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+      white-space: pre-line;
+    }
+
+    .tw-card.is-expanded .tw-answer-text {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+    }
+
+    /* ---------- Подвал ---------- */
+    .tw-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2px;
+      padding-top: 16px;
+      border-top: 1px solid var(--tw-border);
+      color: var(--tw-muted);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .tw-foot-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .tw-foot-note svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      color: var(--tw-green);
+    }
+
+    .tw-updated {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    /* ---------- Скелетон и состояния ---------- */
+    .tw-skeleton {
+      pointer-events: none;
+    }
+
+    .tw-sk-line {
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f2f3f4 25%, #fafafa 37%, #f2f3f4 63%);
+      background-size: 400% 100%;
+      animation: tw-shimmer 1.35s ease infinite;
+    }
+
+    .tw-sk-line + .tw-sk-line {
+      margin-top: 10px;
+    }
+
+    @keyframes tw-shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: 0 0; }
+    }
+
+    .tw-status {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      color: var(--tw-muted);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .tw-status.is-visible {
+      display: flex;
+    }
+
+    .tw-status-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #f0a500;
+      box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.12);
+    }
+
+    /* ---------- Адаптив ---------- */
+    @media (max-width: 1024px) {
+      .tw-card {
+        flex-basis: calc((100% - 20px) / 2);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .tw-head {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "brand rating controls";
+        gap: 24px 30px;
+      }
+
+      .tw-controls {
+        justify-content: flex-end;
+        gap: 14px;
+      }
+
+      .tw-rating {
+        padding-left: 26px;
+        border-left: 1px solid var(--tw-border);
+      }
+    }
+
+    @media (max-width: 899px) {
+      .tw-reviews {
+        padding-top: 28px;
+      }
+
+      .tw-score {
+        font-size: 42px;
+      }
+
+      .tw-controls {
+        padding-top: 2px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .tw-reviews {
+        padding: 24px 0 20px;
+      }
+
+      .tw-reviews__shell {
+        padding: 0 16px;
+      }
+
+      .tw-head {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand brand"
+          "rating rating"
+          "controls controls";
+        gap: 15px 14px;
+        padding-bottom: 20px;
+      }
+
+      .tw-logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        font-size: 13px;
+      }
+
+      .tw-org {
+        font-size: 19px;
+      }
+
+      .tw-rating {
+        gap: 11px;
+      }
+
+      .tw-score {
+        font-size: 38px;
+      }
+
+      .tw-controls {
+        align-items: center;
+      }
+
+      .tw-all-btn {
+        flex: 1 1 auto;
+        min-height: 46px;
+        padding: 11px 14px;
+        font-size: 13px;
+      }
+
+      .tw-track {
+        gap: 14px;
+        margin-top: 18px;
+        padding-bottom: 14px;
+      }
+
+      .tw-card {
+        flex-basis: 100%;
+        padding: 19px 18px 18px;
+        border-radius: 15px;
+      }
+
+      .tw-text {
+        font-size: 14px;
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+      }
+
+      .tw-foot {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        padding-top: 13px;
+      }
+
+      .tw-updated {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .tw-nav-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .tw-all-btn {
+        font-size: 12px;
+      }
+
+      .tw-author {
+        font-size: 13.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tw-reviews *,
+      .tw-reviews *::before,
+      .tw-reviews *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .tw-card:hover,
+      .tw-nav-btn:hover:not(:disabled),
+      .tw-all-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+
+  <div class="tw-reviews__shell">
+    <header class="tw-head">
+      <div class="tw-brand">
+        <div class="tw-logo" aria-hidden="true">2ГИС</div>
+        <div class="tw-brand-copy">
+          <div class="tw-eyebrow">Отзывы на 2ГИС</div>
+          <h2 class="tw-org" id="tw-title">инЯкутия</h2>
+        </div>
+      </div>
+
+      <div class="tw-rating" aria-live="polite">
+        <div class="tw-score" id="tw-score">5,0</div>
+        <div class="tw-rating-meta">
+          <div class="tw-stars" id="tw-rating-stars" role="img" aria-label="Рейтинг 5 из 5"></div>
+          <div class="tw-count" id="tw-count">84 отзыва</div>
+        </div>
+      </div>
+
+      <div class="tw-controls">
+        <div class="tw-nav" aria-label="Навигация по отзывам">
+          <button class="tw-nav-btn" id="tw-prev" type="button" aria-label="Предыдущий отзыв" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="tw-nav-btn" id="tw-next" type="button" aria-label="Следующий отзыв">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <a class="tw-all-btn" href="https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews" target="_blank" rel="noopener noreferrer">
+          Все отзывы в 2ГИС
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="tw-track" id="tw-track" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Отзывы клиентов" aria-busy="true"></div>
+
+    <div class="tw-status" id="tw-status" role="status">
+      <span class="tw-status-dot" aria-hidden="true"></span>
+      <span id="tw-status-text">Показаны сохранённые отзывы</span>
+    </div>
+
+    <div class="tw-foot">
+      <div class="tw-foot-note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Только отзывы 4–5★ с текстом. Все отзывы — на 2ГИС.</span>
+      </div>
+      <div class="tw-updated" id="tw-updated">Данные обновляются автоматически</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.getElementById("tw-reviews");
+      if (!root || root.getAttribute("data-tw-ready") === "1") return;
+      root.setAttribute("data-tw-ready", "1");
+
+      var DATA_URL = "__DATA_URL__";
+      var FIRM_URL = "https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews";
+      var FALLBACK = __FALLBACK_DATA__;
+
+      var track = root.querySelector("#tw-track");
+      var scoreEl = root.querySelector("#tw-score");
+      var countEl = root.querySelector("#tw-count");
+      var ratingStarsEl = root.querySelector("#tw-rating-stars");
+      var updatedEl = root.querySelector("#tw-updated");
+      var statusEl = root.querySelector("#tw-status");
+      var statusTextEl = root.querySelector("#tw-status-text");
+      var prevBtn = root.querySelector("#tw-prev");
+      var nextBtn = root.querySelector("#tw-next");
+
+      var starPath = "M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.23l-4.94 2.59.94-5.51-4-3.9 5.53-.8L10 1.6z";
+
+      function starSvg(filled, size) {
+        var w = size || 16;
+        return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 20 20" aria-hidden="true">' +
+          '<path d="' + starPath + '" fill="' + (filled ? "#FFB800" : "#FFFFFF") + '" stroke="' + (filled ? "#FFB800" : "#D9D9DE") + '" stroke-width="1.35" stroke-linejoin="round"/>' +
+          '</svg>';
+      }
+
+      function starsMarkup(rating) {
+        var rounded = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+        var html = "";
+        for (var i = 1; i <= 5; i++) html += starSvg(i <= rounded);
+        return html;
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function initials(name) {
+        var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "2Г";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+      }
+
+      function colorIndex(name) {
+        var sum = 0;
+        var text = String(name || "");
+        for (var i = 0; i < text.length; i++) sum += text.charCodeAt(i);
+        return sum % 6;
+      }
+
+      function pluralReviews(n) {
+        var abs = Math.abs(Number(n) || 0) % 100;
+        var last = abs % 10;
+        if (abs > 10 && abs < 20) return "отзывов";
+        if (last === 1) return "отзыв";
+        if (last >= 2 && last <= 4) return "отзыва";
+        return "отзывов";
+      }
+
+      function formatNumber(n) {
+        return new Intl.NumberFormat("ru-RU").format(Number(n) || 0);
+      }
+
+      function formatScore(n) {
+        return (Number(n) || 0).toLocaleString("ru-RU", {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1
+        });
+      }
+
+      function formatUpdated(value) {
+        if (!value) return "Данные обновляются автоматически";
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return "Данные обновляются автоматически";
+        return "Обновлено " + d.toLocaleString("ru-RU", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function answerMarkup(answer) {
+        if (!answer) return "";
+        return '<div class="tw-answer">' +
+          '<div class="tw-answer-head">' +
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<circle cx="12" cy="12" r="9" fill="#19B539"/>' +
+              '<path d="M8.3 12.2l2.4 2.4 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>' +
+            'Ответ компании' +
+          '</div>' +
+          '<p class="tw-answer-text">' + escapeHtml(answer) + '</p>' +
+        '</div>';
+      }
+
+      function cardMarkup(review, index) {
+        var id = String(review.id || index);
+        var name = review.author || "Гость 2ГИС";
+        var avatar = review.avatar
+          ? '<img src="' + escapeHtml(review.avatar) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+          : "";
+        var rating = Math.max(1, Math.min(5, Number(review.rating) || 5));
+
+        return '<article class="tw-card" data-review-id="' + escapeHtml(id) + '">' +
+          '<div class="tw-card-top">' +
+            '<div class="tw-avatar tw-avatar--' + colorIndex(name) + '" aria-hidden="true">' +
+              '<span>' + escapeHtml(initials(name)) + '</span>' + avatar +
+            '</div>' +
+            '<div class="tw-person">' +
+              '<h3 class="tw-author" title="' + escapeHtml(name) + '">' + escapeHtml(name) + '</h3>' +
+              '<div class="tw-meta-row">' +
+                '<p class="tw-date">' + escapeHtml(review.date || "") + '</p>' +
+                '<div class="tw-stars" role="img" aria-label="Оценка ' + rating + ' из 5">' + starsMarkup(rating) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tw-text" id="tw-text-' + escapeHtml(id) + '">' + escapeHtml(review.text || "") + '</div>' +
+          '<button class="tw-more" type="button" aria-expanded="false" aria-controls="tw-text-' + escapeHtml(id) + '" hidden>' +
+            '<span>Читать полностью</span>' +
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
+          answerMarkup(review.official_answer) +
+        '</article>';
+      }
+
+      function skeletonMarkup() {
+        var html = "";
+        for (var i = 0; i < 3; i++) {
+          html += '<article class="tw-card tw-skeleton" aria-hidden="true">' +
+            '<div class="tw-card-top">' +
+              '<div class="tw-avatar tw-avatar--' + i + '"></div>' +
+              '<div class="tw-person"><div class="tw-sk-line" style="width:58%"></div><div class="tw-sk-line" style="width:35%;height:9px"></div></div>' +
+            '</div>' +
+            '<div style="margin-top:18px"><div class="tw-sk-line" style="width:100%"></div><div class="tw-sk-line" style="width:94%"></div><div class="tw-sk-line" style="width:88%"></div><div class="tw-sk-line" style="width:61%"></div></div>' +
+            '<div style="margin-top:auto;padding-top:18px"><div class="tw-sk-line" style="width:48%;height:9px"></div></div>' +
+          '</article>';
+        }
+        return html;
+      }
+
+      function bindAvatars() {
+        var images = track.querySelectorAll(".tw-avatar img");
+        for (var i = 0; i < images.length; i++) {
+          images[i].addEventListener("error", function () {
+            this.remove();
+          }, { once: true });
+        }
+      }
+
+      function measureClamps() {
+        var cards = track.querySelectorAll(".tw-card:not(.tw-skeleton)");
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          if (card.classList.contains("is-expanded")) continue;
+          var text = card.querySelector(".tw-text");
+          var answer = card.querySelector(".tw-answer-text");
+          var more = card.querySelector(".tw-more");
+          if (!text || !more) continue;
+          var overflow = text.scrollHeight > text.clientHeight + 2 ||
+            (answer && answer.scrollHeight > answer.clientHeight + 2);
+          more.hidden = !overflow;
+        }
+      }
+
+      function updateSummary(data) {
+        var count = Number(data.total_count);
+        if (!count || count < 0) count = (data.reviews || []).length;
+        var rating = Number(data.rating) || 0;
+
+        scoreEl.textContent = formatScore(rating);
+        countEl.textContent = formatNumber(count) + " " + pluralReviews(count);
+        ratingStarsEl.innerHTML = starsMarkup(rating);
+        ratingStarsEl.setAttribute("aria-label", "Рейтинг " + formatScore(rating) + " из 5");
+        updatedEl.textContent = formatUpdated(data.updated_at);
+      }
+
+      function render(data, isFallback) {
+        var reviews = Array.isArray(data.reviews) ? data.reviews.slice() : [];
+        if (!reviews.length) throw new Error("empty reviews");
+
+        updateSummary(data);
+        track.innerHTML = reviews.map(cardMarkup).join("");
+        track.setAttribute("aria-busy", "false");
+        bindAvatars();
+
+        if (isFallback) {
+          statusTextEl.textContent = "Показаны сохранённые отзывы: живой JSON временно недоступен";
+          statusEl.classList.add("is-visible");
+        } else {
+          statusEl.classList.remove("is-visible");
+        }
+
+        requestAnimationFrame(function () {
+          measureClamps();
+          updateNav();
+        });
+      }
+
+      function showError() {
+        track.innerHTML = '<div class="tw-card" style="flex-basis:100%;align-items:flex-start;justify-content:center">' +
+          '<p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#17181a">Не удалось загрузить отзывы</p>' +
+          '<p style="margin:0;color:#8e8e93;font-size:13px;line-height:1.5">Откройте карточку компании в 2ГИС — там всегда актуальные отзывы.</p>' +
+          '<a href="' + FIRM_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:14px;color:#128f2c;font-size:13px;font-weight:700;text-decoration:none">Перейти в 2ГИС →</a>' +
+        '</div>';
+        track.setAttribute("aria-busy", "false");
+      }
+
+      function step() {
+        var card = track.querySelector(".tw-card");
+        if (!card) return 0;
+        var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 20;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function updateNav() {
+        var max = Math.max(0, track.scrollWidth - track.clientWidth);
+        prevBtn.disabled = track.scrollLeft <= 3;
+        nextBtn.disabled = track.scrollLeft >= max - 3;
+      }
+
+      function scrollByCard(direction) {
+        track.scrollBy({ left: direction * step(), behavior: "smooth" });
+      }
+
+      prevBtn.addEventListener("click", function () { scrollByCard(-1); });
+      nextBtn.addEventListener("click", function () { scrollByCard(1); });
+
+      track.addEventListener("click", function (event) {
+        var button = event.target.closest(".tw-more");
+        if (!button) return;
+        var card = button.closest(".tw-card");
+        if (!card) return;
+        var expanded = card.classList.toggle("is-expanded");
+        button.setAttribute("aria-expanded", expanded ? "true" : "false");
+        button.querySelector("span").textContent = expanded ? "Свернуть" : "Читать полностью";
+        button.hidden = false;
+      });
+
+      track.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          scrollByCard(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          scrollByCard(1);
+        }
+      });
+
+      var scrollTimer;
+      track.addEventListener("scroll", function () {
+        if (scrollTimer) window.cancelAnimationFrame(scrollTimer);
+        scrollTimer = window.requestAnimationFrame(updateNav);
+      }, { passive: true });
+
+      var resizeTimer;
+      window.addEventListener("resize", function () {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+          measureClamps();
+          updateNav();
+        }, 120);
+      });
+
+      track.innerHTML = skeletonMarkup();
+
+      fetch(DATA_URL, { cache: "no-store", mode: "cors", credentials: "omit" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          render(data, false);
+        })
+        .catch(function (error) {
+          if (window.console && console.warn) console.warn("[2GIS widget]", error);
+          try {
+            render(FALLBACK, true);
+          } catch (fallbackError) {
+            showError();
+          }
+        });
+    })();
+  </script>
+</div>

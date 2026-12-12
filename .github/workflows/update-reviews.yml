@@ -1,0 +1,42 @@
+name: Update 2GIS reviews
+
+on:
+  schedule:
+    # 19:00 UTC = 04:00 следующего дня в Якутске (UTC+9).
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: 2gis-reviews-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch reviews
+        run: python fetch_reviews.py --output reviews.json --verbose
+
+      - name: Commit reviews.json if changed
+        run: |
+          if git diff --quiet -- reviews.json; then
+            echo "reviews.json не изменился"
+            exit 0
+          fi
+          git config user.name "2gis-reviews-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reviews.json
+          git commit -m "chore: update 2GIS reviews ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push
