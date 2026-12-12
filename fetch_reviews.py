@@ -54,6 +54,19 @@ EXCLUDED_REVIEW_IDS = {
     "269768414",
 }
 
+# Ручные правки текстов: 2ГИС иногда отдаёт склеенные фрагменты (ошибка на их стороне).
+# Ключ — id отзыва, значение — исправленный текст.
+TEXT_FIXES = {
+    # Андрей Иванов, «Рыбалка на Вилюе»: в API приехали склейки
+    # «ВилюеВилле», «замечателтнаязамечательная», «отловилисьотловились»,
+    # «саиогосамого», «жтэто». Правим только эти места, авторские опечатки оставляем.
+    "258609992": (
+        "Рыбалка на Вилюе замечательная, отловились все . Клюет как из пулемета.\n"
+        "Организация самого тура тоже на высоте , все комфортно и безопасено , "
+        "на сколько же это можно сделать в полевых условиях глухой тайги"
+    ),
+}
+
 FIELDS = ",".join(
     (
         "meta.providers",
@@ -300,6 +313,14 @@ def text_value(value: Any) -> str:
     return re.sub(r"\r\n?", "\n", str(value)).strip()
 
 
+DUP_WORD_RE = re.compile(r"\b([А-Яа-яЁёA-Za-z]{4,})\1\b")
+
+
+def clean_duplicates(text: str) -> str:
+    """Склеенные подряд одинаковые слова («отловилисьотловились») → одно."""
+    return DUP_WORD_RE.sub(r"\1", text)
+
+
 def parse_iso_date(value: Any) -> str:
     if not value:
         return ""
@@ -335,6 +356,7 @@ def normalize_review(item: dict[str, Any]) -> dict[str, Any] | None:
     text = text_value(item.get("text"))
     if not text:
         return None
+    text = clean_duplicates(TEXT_FIXES.get(str(item.get("id")), text))
     if item.get("is_hidden") or item.get("hiding_reason"):
         return None
 
