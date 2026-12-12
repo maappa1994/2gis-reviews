@@ -26,11 +26,11 @@
 ```json
 {
   "rating": 5.0,
-  "total_count": 84,
-  "updated_at": "2026-12-13T00:54:27+09:00",
+  "total_count": 83,
+  "updated_at": "2026-12-13T01:21:45+09:00",
   "reviews": [
     {
-      "id": "269768414",
+      "id": "264338285",
       "author": "Имя",
       "avatar": "https://... или null",
       "rating": 5,
