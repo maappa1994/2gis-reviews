@@ -861,6 +861,10 @@
       var FIRM_URL = "https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews";
       // Дополнительная защита: даже если CDN отдаст старый JSON, отзыв не покажется.
       var HIDDEN_REVIEW_IDS = { "269768414": true };
+      // Закреплённые отзывы: всегда первыми, независимо от даты и новых поступлений.
+      var PINNED_REVIEW_IDS = ["264338285"];
+      var PINNED_MAP = {};
+      for (var pi = 0; pi < PINNED_REVIEW_IDS.length; pi++) PINNED_MAP[PINNED_REVIEW_IDS[pi]] = true;
       var FALLBACK = __FALLBACK_DATA__;
 
       var track = root.querySelector("#tw-track");
@@ -1092,6 +1096,13 @@
           return !HIDDEN_REVIEW_IDS[String(review.id)];
         }) : [];
         if (!reviews.length) throw new Error("empty reviews");
+
+        // Закреплённые — в начало; остальные сохраняют порядок из API (свежие сверху).
+        reviews.sort(function (a, b) {
+          var pa = (a.pinned || PINNED_MAP[String(a.id)]) ? 1 : 0;
+          var pb = (b.pinned || PINNED_MAP[String(b.id)]) ? 1 : 0;
+          return pb - pa;
+        });
 
         updateSummary(data, reviews.length);
         track.innerHTML = reviews.map(cardMarkup).join("");

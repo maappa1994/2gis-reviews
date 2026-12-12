@@ -1,10 +1,11 @@
 {
   "rating": 5.0,
   "total_count": 83,
-  "updated_at": "2026-12-12T20:11:30+00:00",
+  "updated_at": "2026-12-13T06:31:31+09:00",
   "reviews": [
     {
       "id": "264338285",
+      "pinned": true,
       "author": "Анастасия Васильченко",
       "avatar": "https://i0.photo.2gis.com/images/profile/30258560174852033_66e5_64x64.jpg",
       "rating": 5,
@@ -14,6 +15,7 @@
     },
     {
       "id": "264032584",
+      "pinned": false,
       "author": "С. Г.",
       "avatar": null,
       "rating": 5,
@@ -23,6 +25,7 @@
     },
     {
       "id": "263600869",
+      "pinned": false,
       "author": "Ирина Зайцева",
       "avatar": null,
       "rating": 5,
@@ -32,6 +35,7 @@
     },
     {
       "id": "263580439",
+      "pinned": false,
       "author": "Евгений Николаевич",
       "avatar": "https://i0.photo.2gis.com/images/profile/30258560329071604_8b52_64x64.jpg",
       "rating": 5,
@@ -41,15 +45,17 @@
     },
     {
       "id": "258609992",
+      "pinned": false,
       "author": "Андрей Иванов",
       "avatar": null,
       "rating": 5,
       "date": "15.07.2026",
-      "text": "Рыбалка на ВилюеВилле замечателтнаязамечательная, отловилисьотловились все . Клюет как из пулемета.\nОрганизация саиогосамого тура тоже на высоте , все комфортно и безопасено , на сколько жтэто можно сделать в полевых условиях глухой тайги",
+      "text": "Рыбалка на Вилюе замечательная, отловились все . Клюет как из пулемета.\nОрганизация самого тура тоже на высоте , все комфортно и безопасено , на сколько же это можно сделать в полевых условиях глухой тайги",
       "official_answer": "Здравствуйте, Андрей! Огромное спасибо, очень приятно получать обратную связь, мы всегда вам рады ❤"
     },
     {
       "id": "258070456",
+      "pinned": false,
       "author": "Алексей Гаврилов",
       "avatar": null,
       "rating": 5,
@@ -59,6 +65,7 @@
     },
     {
       "id": "250340473",
+      "pinned": false,
       "author": "Ayna I",
       "avatar": "https://i3.photo.2gis.com/images/profile/30258560196832130_285f_64x64.jpg",
       "rating": 5,
@@ -68,6 +75,7 @@
     },
     {
       "id": "250190308",
+      "pinned": false,
       "author": "Анна Д",
       "avatar": "https://i9.photo.2gis.com/images/profile/844424968421914_1000_64x64.jpg",
       "rating": 5,
@@ -77,6 +85,7 @@
     },
     {
       "id": "250170312",
+      "pinned": false,
       "author": "Надежда Карпова",
       "avatar": null,
       "rating": 5,
@@ -86,6 +95,7 @@
     },
     {
       "id": "211481903",
+      "pinned": false,
       "author": "Дмитрий Барсуков",
       "avatar": null,
       "rating": 5,
@@ -95,6 +105,7 @@
     },
     {
       "id": "210883876",
+      "pinned": false,
       "author": "Евгения Панкова",
       "avatar": null,
       "rating": 5,
@@ -104,6 +115,7 @@
     },
     {
       "id": "209972788",
+      "pinned": false,
       "author": "Наталия Алещенко",
       "avatar": null,
       "rating": 5,
@@ -113,6 +125,7 @@
     },
     {
       "id": "176540486",
+      "pinned": false,
       "author": "Елена Войтовская",
       "avatar": null,
       "rating": 5,
@@ -122,6 +135,7 @@
     },
     {
       "id": "176028593",
+      "pinned": false,
       "author": "Антонина Сметанина",
       "avatar": null,
       "rating": 5,
@@ -131,6 +145,7 @@
     },
     {
       "id": "175535220",
+      "pinned": false,
       "author": "Светлана Лобанова",
       "avatar": null,
       "rating": 5,
@@ -140,6 +155,7 @@
     },
     {
       "id": "174771101",
+      "pinned": false,
       "author": "Ольга Случанко",
       "avatar": null,
       "rating": 5,
@@ -149,6 +165,7 @@
     },
     {
       "id": "174699742",
+      "pinned": false,
       "author": "Артем Власов",
       "avatar": "https://i7.photo.2gis.com/images/profile/30258560213753105_94a1_64x64.jpg",
       "rating": 5,
@@ -158,6 +175,7 @@
     },
     {
       "id": "174594313",
+      "pinned": false,
       "author": "Маргарита Кулик",
       "avatar": null,
       "rating": 5,
@@ -167,6 +185,7 @@
     },
     {
       "id": "173985255",
+      "pinned": false,
       "author": "Городской житель",
       "avatar": null,
       "rating": 5,
@@ -176,6 +195,7 @@
     },
     {
       "id": "173260823",
+      "pinned": false,
       "author": "Мадина Багуманова",
       "avatar": null,
       "rating": 5,
@@ -185,6 +205,7 @@
     },
     {
       "id": "169266787",
+      "pinned": false,
       "author": "Алёна Волох",
       "avatar": null,
       "rating": 5,
@@ -194,6 +215,7 @@
     },
     {
       "id": "168927361",
+      "pinned": false,
       "author": "Нина Вакар",
       "avatar": null,
       "rating": 5,
@@ -203,6 +225,7 @@
     },
     {
       "id": "168659006",
+      "pinned": false,
       "author": "Наталья Орлова",
       "avatar": null,
       "rating": 5,
@@ -212,6 +235,7 @@
     },
     {
       "id": "167590588",
+      "pinned": false,
       "author": "Татьяна Б",
       "avatar": null,
       "rating": 5,
@@ -221,6 +245,7 @@
     },
     {
       "id": "167441990",
+      "pinned": false,
       "author": "Марианна Байкова",
       "avatar": null,
       "rating": 5,
@@ -230,6 +255,7 @@
     },
     {
       "id": "167214529",
+      "pinned": false,
       "author": "Надежда Васильева",
       "avatar": null,
       "rating": 5,
@@ -239,6 +265,7 @@
     },
     {
       "id": "166854058",
+      "pinned": false,
       "author": "Виктор Беспалов",
       "avatar": null,
       "rating": 5,
@@ -248,6 +275,7 @@
     },
     {
       "id": "156069659",
+      "pinned": false,
       "author": "Екатерина Яковлева",
       "avatar": null,
       "rating": 5,
@@ -257,6 +285,7 @@
     },
     {
       "id": "155847998",
+      "pinned": false,
       "author": "lena nolastname",
       "avatar": "https://i1.photo.2gis.com/images/profile/30258560056330818_48a7_64x64.jpg",
       "rating": 5,
@@ -266,6 +295,7 @@
     },
     {
       "id": "155704169",
+      "pinned": false,
       "author": "Анастасия 😇",
       "avatar": null,
       "rating": 5,
@@ -275,6 +305,7 @@
     },
     {
       "id": "155678212",
+      "pinned": false,
       "author": "Артем Ефремов",
       "avatar": null,
       "rating": 5,
@@ -284,6 +315,7 @@
     },
     {
       "id": "113642084",
+      "pinned": false,
       "author": "Jane Jane",
       "avatar": "https://i5.photo.2gis.com/images/profile/30258560174661404_8e71_64x64.jpg",
       "rating": 5,
@@ -293,6 +325,7 @@
     },
     {
       "id": "113640128",
+      "pinned": false,
       "author": "Мария Карпова",
       "avatar": "https://i2.photo.2gis.com/images/profile/30258560076493455_6963_64x64.jpg",
       "rating": 5,
@@ -302,6 +335,7 @@
     },
     {
       "id": "104259256",
+      "pinned": false,
       "author": "Ольга Гудкова",
       "avatar": null,
       "rating": 5,
@@ -311,6 +345,7 @@
     },
     {
       "id": "94586897",
+      "pinned": false,
       "author": "Green Forty",
       "avatar": null,
       "rating": 5,
@@ -320,6 +355,7 @@
     },
     {
       "id": "92458324",
+      "pinned": false,
       "author": "Сардана Азарова",
       "avatar": null,
       "rating": 5,
@@ -329,6 +365,7 @@
     },
     {
       "id": "92025008",
+      "pinned": false,
       "author": "Яна Сираковская",
       "avatar": null,
       "rating": 5,
@@ -338,6 +375,7 @@
     },
     {
       "id": "92006187",
+      "pinned": false,
       "author": "Валерий Суетин",
       "avatar": null,
       "rating": 5,
@@ -346,16 +384,8 @@
       "official_answer": "Здравствуйте, Валерий! Огромное спасибо за высокую оценку 😌 Будем ждать Вас в наших турах!💛"
     },
     {
-      "id": "89540522",
-      "author": "Наталья Сычева",
-      "avatar": "https://i5.photo.2gis.com/images/profile/30258560189748694_4df0_64x64.jpg",
-      "rating": 5,
-      "date": "07.07.2024",
-      "text": "Путешествовали с компанией по туру «Золотые скалы реки Синяя». Огромное спасибо команде, все было отлично организовано, ребята молодцы, буду рекомендовать своим друзьям, многие уже очень заинтересовались этим необычным регионом. Удачи вам, процветания и новых маршрутов, надеюсь, до встречи!",
-      "official_answer": "Добрый день, Наталья! Спасибо за отзыв! Приезжайте - будем рады!\nЯкутия огромна и здесь много красот, за которыми стоит ехать к нам! Вам здоровья и отличных путешествий!!!"
-    },
-    {
       "id": "89530087",
+      "pinned": false,
       "author": "Елена Семенова",
       "avatar": null,
       "rating": 5,
@@ -364,7 +394,18 @@
       "official_answer": "Спасибо, Лена! Это был первопроход по новому маршруту. Команда оказалась💪Молодцы!!!"
     },
     {
+      "id": "89540522",
+      "pinned": false,
+      "author": "Наталья Сычева",
+      "avatar": "https://i5.photo.2gis.com/images/profile/30258560189748694_4df0_64x64.jpg",
+      "rating": 5,
+      "date": "07.07.2024",
+      "text": "Путешествовали с компанией по туру «Золотые скалы реки Синяя». Огромное спасибо команде, все было отлично организовано, ребята молодцы, буду рекомендовать своим друзьям, многие уже очень заинтересовались этим необычным регионом. Удачи вам, процветания и новых маршрутов, надеюсь, до встречи!",
+      "official_answer": "Добрый день, Наталья! Спасибо за отзыв! Приезжайте - будем рады!\nЯкутия огромна и здесь много красот, за которыми стоит ехать к нам! Вам здоровья и отличных путешествий!!!"
+    },
+    {
       "id": "87906462",
+      "pinned": false,
       "author": "Анастасия Koп",
       "avatar": "https://i7.photo.2gis.com/images/profile/30258560200529066_0fe3_64x64.jpg",
       "rating": 5,
@@ -374,6 +415,7 @@
     },
     {
       "id": "83526893",
+      "pinned": false,
       "author": "Розалия Слепцова",
       "avatar": null,
       "rating": 5,
@@ -383,6 +425,7 @@
     },
     {
       "id": "81466613",
+      "pinned": false,
       "author": "Amutha S",
       "avatar": null,
       "rating": 5,
@@ -392,6 +435,7 @@
     },
     {
       "id": "79458786",
+      "pinned": false,
       "author": "Евдокия Сивцева",
       "avatar": null,
       "rating": 5,
@@ -401,6 +445,7 @@
     },
     {
       "id": "79085180",
+      "pinned": false,
       "author": "Ирина Баженова",
       "avatar": null,
       "rating": 5,
@@ -410,6 +455,7 @@
     },
     {
       "id": "78022230",
+      "pinned": false,
       "author": "ㅤ ㅤ",
       "avatar": "https://i0.photo.2gis.com/images/profile/30258560314322947_326a_64x64.jpg",
       "rating": 5,
@@ -419,6 +465,7 @@
     },
     {
       "id": "77739895",
+      "pinned": false,
       "author": "Айыллаана А",
       "avatar": null,
       "rating": 5,
@@ -428,6 +475,7 @@
     },
     {
       "id": "75737619",
+      "pinned": false,
       "author": "Анна Егорова",
       "avatar": "https://i5.photo.2gis.com/images/profile/30258560173314408_1f0f_64x64.jpg",
       "rating": 5,
@@ -437,6 +485,7 @@
     },
     {
       "id": "74397910",
+      "pinned": false,
       "author": "Наталья Салтыкова",
       "avatar": null,
       "rating": 5,
@@ -446,6 +495,7 @@
     },
     {
       "id": "74201040",
+      "pinned": false,
       "author": "Ю М",
       "avatar": "https://i5.photo.2gis.com/images/profile/844424968438078_608c_64x64.jpg",
       "rating": 5,
@@ -455,6 +505,7 @@
     },
     {
       "id": "74200712",
+      "pinned": false,
       "author": "B P",
       "avatar": null,
       "rating": 5,
@@ -464,6 +515,7 @@
     },
     {
       "id": "66941249",
+      "pinned": false,
       "author": "Alena Sedalishcheva",
       "avatar": null,
       "rating": 5,
@@ -473,6 +525,7 @@
     },
     {
       "id": "66728988",
+      "pinned": false,
       "author": "Елена Храмушина",
       "avatar": "https://i1.photo.2gis.com/images/profile/30258560054290166_bd55_64x64.jpg",
       "rating": 5,
@@ -482,6 +535,7 @@
     },
     {
       "id": "66728963",
+      "pinned": false,
       "author": "Аша Рожина",
       "avatar": null,
       "rating": 5,
@@ -491,6 +545,7 @@
     },
     {
       "id": "56971392",
+      "pinned": false,
       "author": "Сандал Бур",
       "avatar": "https://i7.photo.2gis.com/images/profile/844424968468811_1eba_64x64.jpg",
       "rating": 5,
@@ -500,6 +555,7 @@
     },
     {
       "id": "56502719",
+      "pinned": false,
       "author": "Наталья Иванова",
       "avatar": null,
       "rating": 5,
@@ -509,6 +565,7 @@
     },
     {
       "id": "56171667",
+      "pinned": false,
       "author": "Эльвира Казакова",
       "avatar": null,
       "rating": 5,
@@ -518,6 +575,7 @@
     },
     {
       "id": "55949444",
+      "pinned": false,
       "author": "Гражданин Обеспокоенный",
       "avatar": "https://i9.photo.2gis.com/images/profile/844424961988039_9f59_64x64.jpg",
       "rating": 5,
@@ -527,6 +585,7 @@
     },
     {
       "id": "54285426",
+      "pinned": false,
       "author": "Денис Сергеевич",
       "avatar": null,
       "rating": 5,
@@ -536,6 +595,7 @@
     },
     {
       "id": "54056744",
+      "pinned": false,
       "author": "Anna Matveeva",
       "avatar": null,
       "rating": 5,
@@ -545,6 +605,7 @@
     },
     {
       "id": "53712139",
+      "pinned": false,
       "author": "Марина Афанасьева",
       "avatar": null,
       "rating": 5,
@@ -554,6 +615,7 @@
     },
     {
       "id": "53485690",
+      "pinned": false,
       "author": "Максим Кормишин",
       "avatar": "https://i1.photo.2gis.com/images/profile/30258560049434027_480e_64x64.jpg",
       "rating": 5,
@@ -563,6 +625,7 @@
     },
     {
       "id": "53308367",
+      "pinned": false,
       "author": "Клара Степанова",
       "avatar": null,
       "rating": 5,
@@ -572,6 +635,7 @@
     },
     {
       "id": "53237980",
+      "pinned": false,
       "author": "Айталина Рехлясова",
       "avatar": null,
       "rating": 5,
@@ -581,6 +645,7 @@
     },
     {
       "id": "53193783",
+      "pinned": false,
       "author": "Inna Skryabina",
       "avatar": null,
       "rating": 5,
@@ -590,6 +655,7 @@
     },
     {
       "id": "53193062",
+      "pinned": false,
       "author": "Алена В",
       "avatar": "https://i8.photo.2gis.com/images/profile/844424968422456_f34a_64x64.jpg",
       "rating": 5,
@@ -599,6 +665,7 @@
     },
     {
       "id": "53156101",
+      "pinned": false,
       "author": "Лана Егорова",
       "avatar": "https://i1.photo.2gis.com/images/profile/30258560051448166_3769_64x64.jpg",
       "rating": 5,
@@ -608,6 +675,7 @@
     },
     {
       "id": "53155356",
+      "pinned": false,
       "author": "Анастасия Артемьева",
       "avatar": null,
       "rating": 5,
@@ -617,6 +685,7 @@
     },
     {
       "id": "52597683",
+      "pinned": false,
       "author": "Александр Михайлов",
       "avatar": "https://i1.photo.2gis.com/images/profile/30258560050801717_30d2_64x64.jpg",
       "rating": 5,
@@ -626,6 +695,7 @@
     },
     {
       "id": "52200817",
+      "pinned": false,
       "author": "Анастасия Оконешникова",
       "avatar": "https://i9.photo.2gis.com/images/profile/844424952888889_1e68_64x64.jpg",
       "rating": 5,
@@ -635,6 +705,7 @@
     },
     {
       "id": "52127567",
+      "pinned": false,
       "author": "Александра Александра",
       "avatar": "https://i5.photo.2gis.com/images/profile/844424967034515_4bca_64x64.jpg",
       "rating": 5,
@@ -644,6 +715,7 @@
     },
     {
       "id": "52126802",
+      "pinned": false,
       "author": "Айаан М",
       "avatar": "https://i6.photo.2gis.com/images/profile/844424942502342_f0ed_64x64.jpg",
       "rating": 5,
@@ -653,6 +725,7 @@
     },
     {
       "id": "52126197",
+      "pinned": false,
       "author": "Тат К",
       "avatar": "https://i7.photo.2gis.com/images/profile/30258560071650854_b72c_64x64.jpg",
       "rating": 5,
@@ -662,6 +735,7 @@
     },
     {
       "id": "51870795",
+      "pinned": false,
       "author": "Ольга Данилова",
       "avatar": null,
       "rating": 5,
@@ -671,6 +745,7 @@
     },
     {
       "id": "51869990",
+      "pinned": false,
       "author": "Вера Чепасова",
       "avatar": null,
       "rating": 5,
@@ -680,6 +755,7 @@
     },
     {
       "id": "51640204",
+      "pinned": false,
       "author": "Igor Mironov",
       "avatar": "https://i2.photo.2gis.com/images/profile/30258560098398288_a8cf_64x64.jpg",
       "rating": 5,
@@ -689,6 +765,7 @@
     },
     {
       "id": "51639657",
+      "pinned": false,
       "author": "Маргарита Федорова",
       "avatar": null,
       "rating": 5,
@@ -698,6 +775,7 @@
     },
     {
       "id": "51637827",
+      "pinned": false,
       "author": "Саргылана Филиппова",
       "avatar": null,
       "rating": 5,
@@ -707,6 +785,7 @@
     },
     {
       "id": "51634687",
+      "pinned": false,
       "author": "Иннокентий Шарин",
       "avatar": null,
       "rating": 5,
@@ -716,6 +795,7 @@
     },
     {
       "id": "51499850",
+      "pinned": false,
       "author": "Евдокия Варламова",
       "avatar": null,
       "rating": 5,
@@ -725,6 +805,7 @@
     },
     {
       "id": "51493941",
+      "pinned": false,
       "author": "Mary Shche",
       "avatar": "https://i2.photo.2gis.com/images/profile/30258560166587306_2180_64x64.jpg",
       "rating": 5,
@@ -734,6 +815,7 @@
     },
     {
       "id": "51464669",
+      "pinned": false,
       "author": "alexsnova",
       "avatar": null,
       "rating": 5,
@@ -743,6 +825,7 @@
     },
     {
       "id": "51445613",
+      "pinned": false,
       "author": "Mappeyka",
       "avatar": null,
       "rating": 5,

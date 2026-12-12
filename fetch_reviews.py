@@ -50,6 +50,10 @@ MAX_PAGES = 20
 
 # Отзывы, скрытые из виджета вручную (ID отзыва в 2ГИС).
 # 269768414 — Сергей Горшенев, 18.08.2026: скрыт по требованию заказчика.
+# Закреплённые отзывы: попадают в начало ленты в виджете и на странице отзывов.
+PINNED_REVIEW_IDS = {
+    "264338285",  # Анастасия Васильченко, 03.08.2026 — закреплён по решению заказчика
+}
 EXCLUDED_REVIEW_IDS = {
     "269768414",
 }
@@ -372,6 +376,7 @@ def normalize_review(item: dict[str, Any]) -> dict[str, Any] | None:
 
     return {
         "id": str(item.get("id", "")),
+        "pinned": str(item.get("id", "")) in PINNED_REVIEW_IDS,
         "author": author,
         "avatar": avatar_url(user),
         "rating": rating_int,
@@ -386,7 +391,7 @@ def build_dataset(
 ) -> dict[str, Any]:
     normalized = [r for r in (normalize_review(x) for x in reviews_raw) if r]
     # Свежие сверху; при равной дате — по id.
-    normalized.sort(key=lambda x: (x["date"][6:10], x["date"][3:5], x["date"][0:2], x["id"]), reverse=True)
+    # Закреплённые — первыми, дальше свежие сверху.\n    normalized.sort(key=lambda x: (x.get("pinned", False), x["date"][6:10], x["date"][3:5], x["date"][0:2], x["id"]), reverse=True)
 
     # Счётчик в виджете — фактическое число отзывов в выдаче после фильтра
     # 4–5★ и ручных исключений. Рейтинг остаётся рейтингом карточки 2ГИС.
