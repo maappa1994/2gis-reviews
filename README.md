@@ -3,12 +3,12 @@
 Публичный JSON с отзывами филиала **инЯкутия** (Якутск) в 2ГИС и готовый
 виджет для Tilda (блок T123).
 
-- **JSON:** <https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json>
-- **Резервный JSON:** <https://raw.githack.com/maappa1994/2gis-reviews/main/reviews.json>
+- **JSON (Amvera):** <https://inyakutia-2gis-reviews-inyakutia.msk1.amvera.tech/reviews.json>
+- **Резервный JSON (GitHub RAW):** <https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json>
 - **Карточка 2ГИС:** <https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews>
-- **Обновление:** каждый день в **04:00 Asia/Yakutsk** (19:00 UTC) через GitHub Actions.
+- **Обновление:** каждый день в **04:00 Asia/Yakutsk** — в сервисе Amvera и резервно в GitHub Actions.
 - **CORS:** `Access-Control-Allow-Origin: *`.
-- **Кэш:** `max-age=300` у основного GitHub RAW, `max-age=60` у резервного CDN.
+- **Кэш:** `max-age=300` у Amvera и GitHub RAW.
 
 ## Что внутри
 
@@ -82,6 +82,19 @@ python3 build_widget.py
 
 Если нужно поменять адрес данных, отредактируйте `DATA_URL` в
 `widget_template.html` и пересоберите `output_widget.html`.
+
+## Amvera
+
+Отдельный проект **`inyakutia-2gis-reviews`**, регион `msk1`, тариф «Начальный».
+CRM не затронута: это самостоятельный сервис со своим доменом и постоянным томом.
+
+- JSON: <https://inyakutia-2gis-reviews-inyakutia.msk1.amvera.tech/reviews.json>
+- Health: <https://inyakutia-2gis-reviews-inyakutia.msk1.amvera.tech/healthz>
+- Внутреннее обновление: каждый день в **04:00 Asia/Yakutsk**.
+- Данные: `/data/reviews.json`; при старте сервис сразу обновляет их из 2ГИС.
+
+Исходники сервиса — в локальном каталоге `amvera_app/` (в GitHub не публикуются,
+чтобы не дублировать сборщик).
 
 ## Свой VPS
 

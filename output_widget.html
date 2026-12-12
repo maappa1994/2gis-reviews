@@ -844,8 +844,8 @@
       if (!root || root.getAttribute("data-tw-ready") === "1") return;
       root.setAttribute("data-tw-ready", "1");
 
-      var DATA_URL = "https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json";
-      var DATA_URL_FALLBACK = "https://raw.githack.com/maappa1994/2gis-reviews/main/reviews.json";
+      var DATA_URL = "https://inyakutia-2gis-reviews-inyakutia.msk1.amvera.tech/reviews.json";
+      var DATA_URL_FALLBACK = "https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json";
       var FIRM_URL = "https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews";
       // Дополнительная защита: даже если CDN отдаст старый JSON, отзыв не покажется.
       var HIDDEN_REVIEW_IDS = { "269768414": true };
