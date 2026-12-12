@@ -1081,6 +1081,47 @@
       prevBtn.addEventListener("click", function () { scrollByCard(-1); });
       nextBtn.addEventListener("click", function () { scrollByCard(1); });
 
+      // Вертикальное колесо мыши над лентой листает её горизонтально.
+      // Накапливаем небольшой delta трекпада и перелистываем по карточке,
+      // чтобы mandatory scroll-snap не возвращал ленту назад.
+      var wheelAccum = 0;
+      var wheelLocked = false;
+      var wheelLockTimer;
+      var wheelDecayTimer;
+
+      track.addEventListener("wheel", function (event) {
+        if (event.ctrlKey) return; // масштабирование браузера
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // горизонтальный трекпад
+
+        var delta = event.deltaY;
+        if (!delta) return;
+        if (event.deltaMode === 1) delta *= 16;
+        else if (event.deltaMode === 2) delta *= track.clientHeight;
+
+        var max = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (max <= 0) return;
+        if ((delta < 0 && track.scrollLeft <= 0) || (delta > 0 && track.scrollLeft >= max - 1)) {
+          return; // на краях отдаём колесо странице
+        }
+
+        event.preventDefault();
+        if (wheelLocked) return;
+
+        wheelAccum += delta;
+        window.clearTimeout(wheelDecayTimer);
+        wheelDecayTimer = window.setTimeout(function () { wheelAccum = 0; }, 220);
+
+        if (Math.abs(wheelAccum) < 40) return;
+
+        var direction = wheelAccum > 0 ? 1 : -1;
+        wheelAccum = 0;
+        scrollByCard(direction);
+
+        wheelLocked = true;
+        window.clearTimeout(wheelLockTimer);
+        wheelLockTimer = window.setTimeout(function () { wheelLocked = false; }, 300);
+      }, { passive: false });
+
       track.addEventListener("click", function (event) {
         var button = event.target.closest(".tw-more");
         if (!button) return;
