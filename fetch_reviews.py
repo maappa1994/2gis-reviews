@@ -48,6 +48,12 @@ WEB_HOST = "https://2gis.ru"
 PAGE_LIMIT = 50
 MAX_PAGES = 20
 
+# Отзывы, скрытые из виджета вручную (ID отзыва в 2ГИС).
+# 269768414 — Сергей Горшенев, 18.08.2026: скрыт по требованию заказчика.
+EXCLUDED_REVIEW_IDS = {
+    "269768414",
+}
+
 FIELDS = ",".join(
     (
         "meta.providers",
@@ -316,6 +322,9 @@ def avatar_url(user: dict[str, Any]) -> str | None:
 
 
 def normalize_review(item: dict[str, Any]) -> dict[str, Any] | None:
+    review_id = str(item.get("id", ""))
+    if review_id in EXCLUDED_REVIEW_IDS:
+        return None
     rating = item.get("rating")
     try:
         rating_int = int(rating)
@@ -357,13 +366,9 @@ def build_dataset(
     # Свежие сверху; при равной дате — по id.
     normalized.sort(key=lambda x: (x["date"][6:10], x["date"][3:5], x["date"][0:2], x["id"]), reverse=True)
 
-    total_count = meta.get("total_count")
-    if total_count is None:
-        total_count = meta.get("branch_reviews_count")
-    try:
-        total_count = int(total_count)
-    except (TypeError, ValueError):
-        total_count = len(normalized)
+    # Счётчик в виджете — фактическое число отзывов в выдаче после фильтра
+    # 4–5★ и ручных исключений. Рейтинг остаётся рейтингом карточки 2ГИС.
+    total_count = len(normalized)
 
     rating = meta.get("branch_rating")
     try:
@@ -449,7 +454,7 @@ def main(argv: list[str] | None = None) -> int:
     output = Path(args.output)
     write_atomic(output, dataset)
     LOG.info(
-        "Готово (%s): %s отзывов в JSON, всего на карточке %s, рейтинг %.1f, файл %s",
+        "Готово (%s): %s отзывов в JSON, счётчик виджета %s, рейтинг %.1f, файл %s",
         source,
         len(dataset["reviews"]),
         dataset["total_count"],
