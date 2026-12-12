@@ -471,6 +471,18 @@
       line-clamp: unset;
     }
 
+    /* Короткий отзыв — показываем целиком, без обрезки и кнопки */
+    .tw-card--short .tw-text {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+    }
+
+    .tw-card--short .tw-more {
+      display: none !important;
+    }
+
     .tw-card.is-expanded .tw-more svg {
       transform: rotate(180deg);
     }
@@ -954,8 +966,11 @@
           ? '<img src="' + escapeHtml(review.avatar) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
           : "";
         var rating = Math.max(1, Math.min(5, Number(review.rating) || 5));
+        // Короткие отзывы показываем целиком и без кнопки «Читать полностью».
+        var plainText = String(review.text || "").trim();
+        var isShort = plainText.length > 0 && plainText.length <= 200;
 
-        return '<article class="tw-card" data-review-id="' + escapeHtml(id) + '">' +
+        return '<article class="tw-card' + (isShort ? ' tw-card--short' : '') + '" data-review-id="' + escapeHtml(id) + '">' +
           '<div class="tw-card-top">' +
             '<div class="tw-avatar tw-avatar--' + colorIndex(name) + '" aria-hidden="true">' +
               '<span>' + escapeHtml(initials(name)) + '</span>' + avatar +
@@ -1002,18 +1017,47 @@
       }
 
       function measureClamps() {
+        if (!track.clientHeight) return; // блок ещё не отрисован (скрыт/вне макета)
         var cards = track.querySelectorAll(".tw-card:not(.tw-skeleton)");
         for (var i = 0; i < cards.length; i++) {
           var card = cards[i];
           if (card.classList.contains("is-expanded")) continue;
+          if (card.classList.contains("tw-card--short")) {
+            if (card.querySelector(".tw-more")) card.querySelector(".tw-more").hidden = true;
+            continue;
+          }
           var text = card.querySelector(".tw-text");
           var answer = card.querySelector(".tw-answer-text");
           var more = card.querySelector(".tw-more");
           if (!text || !more) continue;
-          var overflow = text.scrollHeight > text.clientHeight + 2 ||
-            (answer && answer.scrollHeight > answer.clientHeight + 2);
+          // если раскладка ещё не посчитана, не трогаем кнопку — измерим позже
+          if (!text.clientHeight) continue;
+          var overflow = text.scrollHeight > text.clientHeight + 4 ||
+            (answer && answer.clientHeight > 0 && answer.scrollHeight > answer.clientHeight + 4);
           more.hidden = !overflow;
         }
+      }
+
+      // Пересчитываем после загрузки шрифтов, полной загрузки окна и появления блока во вьюпорте:
+      // измерение до раскладки давало «Читать полностью» даже у коротких отзывов.
+      function scheduleMeasure() {
+        window.requestAnimationFrame(function () {
+          measureClamps();
+          updateNav();
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleMeasure).catch(function () {});
+      }
+      window.addEventListener("load", scheduleMeasure);
+      if ("IntersectionObserver" in window) {
+        var clampObserver = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) scheduleMeasure();
+          }
+        }, { threshold: 0.01 });
+        clampObserver.observe(root);
       }
 
       function updateSummary(data, visibleCount) {
@@ -1047,7 +1091,7 @@
         }
 
         requestAnimationFrame(function () {
-          measureClamps();
+          scheduleMeasure();
           updateNav();
         });
       }
@@ -1152,10 +1196,7 @@
       var resizeTimer;
       window.addEventListener("resize", function () {
         if (resizeTimer) window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(function () {
-          measureClamps();
-          updateNav();
-        }, 120);
+        resizeTimer = window.setTimeout(scheduleMeasure, 120);
       });
 
       function loadJson(url) {
