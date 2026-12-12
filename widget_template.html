@@ -960,8 +960,18 @@
       }
 
       // Мягкая чистка склеенных повторов из выгрузки 2ГИС.
+      var TEXT_PATCHES = [
+        ['ВилюеВилле', 'Вилюе'],
+        ['замечателтнаязамечательная', 'замечательная'],
+        ['саиогосамого', 'самого'],
+        ['жтэто', 'же это']
+      ];
       function tidyText(value) {
-        return String(value == null ? "" : value).replace(/(^|[^А-Яа-яЁёA-Za-z])([А-Яа-яЁёA-Za-z]{4,})\2(?![А-Яа-яЁёA-Za-z])/g, "$1$2");
+        var s = String(value == null ? "" : value);
+        for (var p = 0; p < TEXT_PATCHES.length; p++) {
+          s = s.split(TEXT_PATCHES[p][0]).join(TEXT_PATCHES[p][1]);
+        }
+        return s.replace(/(^|[^А-Яа-яЁёA-Za-z])([А-Яа-яЁёA-Za-z]{4,})\2(?![А-Яа-яЁёA-Za-z])/g, "$1$2");
       }
 
       function cardMarkup(review, index) {
