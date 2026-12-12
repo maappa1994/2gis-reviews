@@ -3,11 +3,13 @@
 Публичный JSON с отзывами филиала **инЯкутия** (Якутск) в 2ГИС и готовый
 виджет для Tilda (блок T123).
 
-- **JSON:** <https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json>
+- **JSON:** <https://raw.githack.com/maappa1994/2gis-reviews/main/reviews.json>
+- **Резервный JSON:** <https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json>
 - **Карточка 2ГИС:** <https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews>
 - **Обновление:** каждый день в **04:00 Asia/Yakutsk** (19:00 UTC) через GitHub Actions.
-- **CORS:** `Access-Control-Allow-Origin: *` (отдаёт GitHub RAW).
-- **Кэш:** `Cache-Control: max-age=300` (5 минут).
+- **CORS:** `Access-Control-Allow-Origin: *`.
+- **Кэш:** `max-age=60` у основного CDN, `max-age=300` у резервного RAW.
+- **MIME:** `application/json; charset=utf-8` у основного адреса.
 
 ## Что внутри
 

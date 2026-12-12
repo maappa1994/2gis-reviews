@@ -845,6 +845,7 @@
       root.setAttribute("data-tw-ready", "1");
 
       var DATA_URL = "__DATA_URL__";
+      var DATA_URL_FALLBACK = "__DATA_URL_FALLBACK__";
       var FIRM_URL = "https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews";
       var FALLBACK = __FALLBACK_DATA__;
 
@@ -1112,12 +1113,20 @@
         }, 120);
       });
 
+      function loadJson(url) {
+        return fetch(url, { cache: "no-store", mode: "cors", credentials: "omit" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          });
+      }
+
       track.innerHTML = skeletonMarkup();
 
-      fetch(DATA_URL, { cache: "no-store", mode: "cors", credentials: "omit" })
-        .then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          return response.json();
+      loadJson(DATA_URL)
+        .catch(function (primaryError) {
+          if (window.console && console.warn) console.warn("[2GIS widget] primary JSON:", primaryError);
+          return loadJson(DATA_URL_FALLBACK);
         })
         .then(function (data) {
           render(data, false);
