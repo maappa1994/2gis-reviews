@@ -1,0 +1,19 @@
+# /etc/caddy/2gis-reviews.caddy
+# Подключить внутрь site-блока Caddyfile:
+#   import /etc/caddy/2gis-reviews.caddy
+#
+# Размещать до reverse_proxy, чтобы /2gis-reviews/* не уходил в CRM.
+
+handle /2gis-reviews/reviews.json {
+    rewrite * /reviews.json
+    root * /opt/2gis_reviews
+
+    header {
+        Access-Control-Allow-Origin "*"
+        Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+        Cache-Control "public, max-age=300"
+        X-Content-Type-Options "nosniff"
+    }
+
+    file_server
+}

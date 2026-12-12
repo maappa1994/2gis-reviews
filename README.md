@@ -76,3 +76,10 @@ python3 build_widget.py
 
 Если нужно поменять адрес данных, отредактируйте `DATA_URL` в
 `widget_template.html` и пересоберите `output_widget.html`.
+
+## Свой VPS
+
+В каталоге `deploy/` лежит готовый комплект для отдельного размещения на
+Linux VPS: установщик, snippet для nginx, snippet для Caddy и cron на 04:00.
+Он не изменяет конфигурацию CRM — только добавляет один `location` для
+`/2gis-reviews/reviews.json`. Подробности: [`deploy/README.md`](deploy/README.md).
