@@ -847,6 +847,8 @@
       var DATA_URL = "__DATA_URL__";
       var DATA_URL_FALLBACK = "__DATA_URL_FALLBACK__";
       var FIRM_URL = "https://2gis.ru/yakutsk/firm/70000001041194745/tab/reviews";
+      // Дополнительная защита: даже если CDN отдаст старый JSON, отзыв не покажется.
+      var HIDDEN_REVIEW_IDS = { "269768414": true };
       var FALLBACK = __FALLBACK_DATA__;
 
       var track = root.querySelector("#tw-track");
@@ -1014,8 +1016,8 @@
         }
       }
 
-      function updateSummary(data) {
-        var count = Number(data.total_count);
+      function updateSummary(data, visibleCount) {
+        var count = Number(visibleCount);
         if (!count || count < 0) count = (data.reviews || []).length;
         var rating = Number(data.rating) || 0;
 
@@ -1027,10 +1029,12 @@
       }
 
       function render(data, isFallback) {
-        var reviews = Array.isArray(data.reviews) ? data.reviews.slice() : [];
+        var reviews = Array.isArray(data.reviews) ? data.reviews.filter(function (review) {
+          return !HIDDEN_REVIEW_IDS[String(review.id)];
+        }) : [];
         if (!reviews.length) throw new Error("empty reviews");
 
-        updateSummary(data);
+        updateSummary(data, reviews.length);
         track.innerHTML = reviews.map(cardMarkup).join("");
         track.setAttribute("aria-busy", "false");
         bindAvatars();

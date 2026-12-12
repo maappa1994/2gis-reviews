@@ -8,8 +8,8 @@ import argparse
 import json
 from pathlib import Path
 
-DATA_URL = "https://raw.githack.com/maappa1994/2gis-reviews/main/reviews.json"
-DATA_URL_FALLBACK = "https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json"
+DATA_URL = "https://raw.githubusercontent.com/maappa1994/2gis-reviews/main/reviews.json"
+DATA_URL_FALLBACK = "https://raw.githack.com/maappa1994/2gis-reviews/main/reviews.json"
 HERE = Path(__file__).resolve().parent
 
 
